@@ -1,0 +1,80 @@
+/* Student Dashboard Specific Styles */
+
+/* Student-specific faculty card styling */
+#student-dashboard .faculty-card {
+    border-left: 4px solid var(--secondary-color);
+}
+
+#student-dashboard .faculty-card:hover {
+    border-left-color: var(--secondary-dark);
+}
+
+/* Student evaluate button styling */
+#student-dashboard .evaluate-btn {
+    background-color: var(--secondary-color);
+}
+
+#student-dashboard .evaluate-btn:hover {
+    background-color: var(--secondary-dark);
+}
+
+/* Submissions list styling */
+.submissions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.submission-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    border-left: 4px solid var(--secondary-color);
+    transition: var(--transition);
+}
+
+.submission-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.submission-card h3 {
+    color: var(--dark-color);
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.submission-card p {
+    color: var(--gray-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Badge styles for submissions */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-success {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--secondary-color);
+}
+
+/* Student dashboard header customization */
+#student-dashboard .dashboard-header {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+}
+
+/* Responsive adjustments for student dashboard */
+@media (max-width: 768px) {
+    .submissions-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,206 @@
+/* Dean Dashboard Specific Styles */
+
+/* Dean-specific dashboard header */
+#dean-dashboard .dashboard-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+
+/* Dean faculty cards styling */
+#dean-dashboard .faculty-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+#dean-dashboard .faculty-card:hover {
+    border-left-color: var(--primary-dark);
+}
+
+/* Dean evaluate button styling */
+#dean-dashboard .evaluate-btn {
+    background-color: var(--primary-color);
+}
+
+#dean-dashboard .evaluate-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Department stats styling */
+.stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.stats-row .stat-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Faculty categories table */
+.faculty-categories {
+    margin-top: 2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.faculty-categories h3 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.faculty-categories table {
+    margin: 0;
+}
+
+.faculty-categories th {
+    background-color: var(--primary-color);
+}
+
+.view-list-btn {
+    background-color: var(--primary-color);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+.view-list-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Action card styling for dean */
+.action-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.action-card h3 {
+    margin-bottom: 0.75rem;
+    color: var(--dark-color);
+}
+
+.action-card p {
+    color: var(--gray-color);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.action-card .action-btn {
+    background-color: var(--primary-color);
+}
+
+.action-card .action-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Faculty report details */
+.faculty-report-details {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.report-summary h3 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.report-summary table {
+    margin: 0;
+}
+
+.report-summary th {
+    background-color: var(--primary-color);
+}
+
+/* Badge styles for performance categories */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-success {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--secondary-color);
+}
+
+.badge-primary {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: var(--primary-color);
+}
+
+.badge-warning {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--warning-color);
+}
+
+/* Chart container for dean dashboard */
+.chart-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin: 1.5rem 0;
+    transition: var(--transition);
+}
+
+.chart-container:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Export buttons styling */
+.report-options {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.report-options .action-btn {
+    background-color: var(--primary-color);
+}
+
+.report-options .action-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Responsive design for dean dashboard */
+@media (max-width: 768px) {
+    .stats-row {
+        flex-direction: column;
+    }
+    
+    .report-options {
+        flex-direction: column;
+    }
+    
+    .faculty-categories table {
+        font-size: 0.9rem;
+    }
+    
+    .faculty-categories th,
+    .faculty-categories td {
+        padding: 0.75rem 0.5rem;
+    }
+}

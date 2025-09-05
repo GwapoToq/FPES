@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - FPES</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/modal.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <!-- Student Dashboard -->
+    <div class="container dashboard" id="student-dashboard">
+        <div class="dashboard-header">
+            <h1>Student Dashboard</h1>
+            <p>Welcome, <span id="student-name">Student Name</span></p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="evaluate">Evaluate Faculty</button>
+            <button class="tab-btn" data-tab="submissions">My Submissions</button>
+        </div>
+        
+        <div class="tab-content active" id="evaluate-tab">
+            <h2>Available Faculty Evaluations</h2>
+            <div class="faculty-list" id="student-faculty-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="submissions-tab">
+            <h2>My Evaluation Submissions</h2>
+            <div class="submissions-list" id="student-submissions-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+        
+        <button class="logout-btn">Logout</button>
+    </div>
+
+    <!-- Evaluation Modal -->
+    <div id="evaluation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Evaluate <span id="eval-faculty-name">Faculty Name</span></h3>
+            <form id="faculty-evaluation-form">
+                <input type="hidden" id="eval-faculty-id">
+                
+                <div class="form-group">
+                    <label for="eval-course">Course:</label>
+                    <input type="text" id="eval-course" class="course-text-input" placeholder="Enter course name" required>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h4>Teaching Effectiveness</h4>
+                    <div class="form-group">
+                        <label>1. The instructor communicates the subject matter clearly</label>
+                        <div class="rating-scale">
+                            <input type="radio" id="teach1-5" name="teach1" value="5" required>
+                            <label for="teach1-5">5 (Excellent)</label>
+                            
+                            <input type="radio" id="teach1-4" name="teach1" value="4">
+                            <label for="teach1-4">4 (Very Good)</label>
+                            
+                            <input type="radio" id="teach1-3" name="teach1" value="3">
+                            <label for="teach1-3">3 (Good)</label>
+                            
+                            <input type="radio" id="teach1-2" name="teach1" value="2">
+                            <label for="teach1-2">2 (Fair)</label>
+                            
+                            <input type="radio" id="teach1-1" name="teach1" value="1">
+                            <label for="teach1-1">1 (Poor)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eval-comments">Additional Comments:</label>
+                        <textarea id="eval-comments" rows="4"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="action-btn">Submit Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/evaluation-modal.js"></script>
+    <script src="student.js"></script>
+</body>
+</html>

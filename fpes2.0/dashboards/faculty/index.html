@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - FPES</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/modal.css">
+    <link rel="stylesheet" href="faculty.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <!-- Faculty Dashboard -->
+    <div class="container dashboard" id="faculty-dashboard">
+        <div class="dashboard-header">
+            <h1>Faculty Dashboard</h1>
+            <p>Welcome, <span id="faculty-name">Faculty Name</span></p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="performance">My Performance</button>
+            <button class="tab-btn" data-tab="self-eval">Self Evaluation</button>
+            <button class="tab-btn" data-tab="reports">Reports</button>
+        </div>
+        
+        <div class="tab-content active" id="performance-tab">
+            <div class="faculty-stats">
+                <div class="stat-card">
+                    <h3>Overall Rating</h3>
+                    <p class="rating">4.2</p>
+                    <p>out of 5</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Evaluations Received</h3>
+                    <p class="count">42</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Category</h3>
+                    <p class="category">Excellent</p>
+                </div>
+            </div>
+            
+            <div class="recent-evaluations">
+                <h2>Your Recent Evaluations</h2>
+                <div id="faculty-evaluations-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="self-eval-tab">
+            <h2>Self Evaluation</h2>
+            <form id="self-evaluation-form">
+                <div class="form-group">
+                    <label for="eval-period">Evaluation Period:</label>
+                    <select id="eval-period" required>
+                        <option value="">Select Period</option>
+                        <option value="2023-2">2023 Semester 2</option>
+                        <option value="2024-1">2024 Semester 1</option>
+                    </select>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h3>Teaching Effectiveness</h3>
+                    <div class="form-group">
+                        <label>1. Clearly communicates course objectives and expectations</label>
+                        <div class="rating-scale">
+                            <input type="radio" id="teach1-5" name="teach1" value="5" required>
+                            <label for="teach1-5">5 (Excellent)</label>
+                            
+                            <input type="radio" id="teach1-4" name="teach1" value="4">
+                            <label for="teach1-4">4 (Very Good)</label>
+                            
+                            <input type="radio" id="teach1-3" name="teach1" value="3">
+                            <label for="teach1-3">3 (Good)</label>
+                            
+                            <input type="radio" id="teach1-2" name="teach1" value="2">
+                            <label for="teach1-2">2 (Needs Improvement)</label>
+                            
+                            <input type="radio" id="teach1-1" name="teach1" value="1">
+                            <label for="teach1-1">1 (Poor)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="self-reflection">Self Reflection:</label>
+                        <textarea id="self-reflection" rows="4" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="action-btn">Submit Self Evaluation</button>
+                    <button type="button" id="save-draft-btn">Save Draft</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="tab-content" id="reports-tab">
+            <h2>Evaluation Reports</h2>
+            <div class="report-options">
+                <button id="export-pdf-btn" class="action-btn">Export as PDF</button>
+                <button id="export-excel-btn" class="action-btn">Export as Excel</button>
+            </div>
+            <div id="report-preview">
+                <!-- Report preview will be shown here -->
+            </div>
+        </div>
+        
+        <button class="logout-btn">Logout</button>
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="faculty.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dean Dashboard - FPES</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="dean.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Dean Dashboard -->
+    <div class="container dashboard" id="dean-dashboard">
+        <div class="dashboard-header">
+            <h1>Dean Dashboard</h1>
+            <p>Welcome, <span id="dean-name">Dean Name</span> | Department: <span id="dean-dept">Computer Science</span></p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="dept-overview">Department Overview</button>
+            <button class="tab-btn" data-tab="faculty-reports">Faculty Reports</button>
+            <button class="tab-btn" data-tab="faculty-eval">Evaluate Faculty</button>
+            <button class="tab-btn" data-tab="dept-actions">Department Actions</button>
+        </div>
+        
+        <div class="tab-content active" id="dept-overview-tab">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>Department Average Rating</h3>
+                    <p class="rating">4.3</p>
+                    <p>out of 5</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Evaluation Completion Rate</h3>
+                    <p class="percentage">85%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Faculty Count</h3>
+                    <p class="count">12</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="dept-performance-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="faculty-reports-tab">
+            <h2>Faculty Performance Reports</h2>
+            <div class="report-options">
+                <button id="dept-export-pdf-btn" class="action-btn">Export as PDF</button>
+                <button id="dept-export-excel-btn" class="action-btn">Export as Excel</button>
+                <button id="dept-export-csv-btn" class="action-btn">Export as CSV</button>
+            </div>
+            
+            <div class="faculty-report-details" id="faculty-report-details">
+                <!-- Detailed reports will be shown here -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="faculty-eval-tab">
+            <h2>Faculty Evaluation</h2>
+            <div class="faculty-list" id="dean-faculty-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="dept-actions-tab">
+            <h2>Department Actions</h2>
+            
+            <div class="action-card">
+                <h3>Send Evaluation Reminders</h3>
+                <p>Send reminders to students who haven't completed evaluations</p>
+                <button class="action-btn">Send Reminders</button>
+            </div>
+            
+            <div class="faculty-categories">
+                <h3>Faculty Performance Categories</h3>
+                <table id="faculty-categories-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Rating Range</th>
+                            <th>Faculty Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Excellent</td>
+                            <td>4.5 - 5.0</td>
+                            <td>4</td>
+                            <td><button class="small-btn view-list-btn">View list</button></td>
+                        </tr>
+                        <tr>
+                            <td>Good</td>
+                            <td>3.5 - 4.4</td>
+                            <td>6</td>
+                            <td><button class="small-btn view-list-btn">View list</button></td>
+                        </tr>
+                        <tr>
+                            <td>Needs Improvement</td>
+                            <td>Below 3.5</td>
+                            <td>2</td>
+                            <td><button class="small-btn view-list-btn">View list</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <button class="logout-btn">Logout</button>
+    </div>
+
+    <!-- Evaluation Modal -->
+    <div id="evaluation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Evaluate <span id="eval-faculty-name">Faculty Name</span></h3>
+            <form id="faculty-evaluation-form">
+                <input type="hidden" id="eval-faculty-id">
+                
+                <div class="form-group">
+                    <label for="eval-course">Course:</label>
+                    <input type="text" id="eval-course" class="course-text-input" placeholder="Enter course name" required>
+                </div>
+                
+                <div class="evaluation-section">
+                    <h4>Teaching Effectiveness</h4>
+                    <div class="form-group">
+                        <label>1. The instructor communicates the subject matter clearly</label>
+                        <div class="rating-scale">
+                            <input type="radio" id="teach1-5" name="teach1" value="5" required>
+                            <label for="teach1-5">5 (Excellent)</label>
+                            
+                            <input type="radio" id="teach1-4" name="teach1" value="4">
+                            <label for="teach1-4">4 (Very Good)</label>
+                            
+                            <input type="radio" id="teach1-3" name="teach1" value="3">
+                            <label for="teach1-3">3 (Good)</label>
+                            
+                            <input type="radio" id="teach1-2" name="teach1" value="2">
+                            <label for="teach1-2">2 (Fair)</label>
+                            
+                            <input type="radio" id="teach1-1" name="teach1" value="1">
+                            <label for="teach1-1">1 (Poor)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eval-comments">Additional Comments:</label>
+                        <textarea id="eval-comments" rows="4"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="action-btn">Submit Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../../assets/js/evaluation-modal.js"></script>
+    <script src="dean.js"></script>
+</body>
+</html>

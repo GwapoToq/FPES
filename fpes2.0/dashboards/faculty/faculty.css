@@ -1,0 +1,178 @@
+/* Faculty Dashboard Specific Styles */
+
+/* Faculty-specific styling */
+#faculty-dashboard .dashboard-header {
+    background: linear-gradient(135deg, var(--warning-color) 0%, var(--warning-dark) 100%);
+}
+
+/* Faculty stats cards */
+.faculty-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.faculty-stats .stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+    border-left: 4px solid var(--warning-color);
+}
+
+.faculty-stats .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Recent evaluations section */
+.recent-evaluations {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-top: 1.5rem;
+}
+
+.recent-evaluations h2 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    border-bottom: 2px solid var(--warning-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Evaluation cards */
+.eval-card {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--warning-color);
+    transition: var(--transition);
+}
+
+.eval-card:hover {
+    background: white;
+    box-shadow: var(--card-shadow);
+}
+
+.eval-card p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.eval-card p strong {
+    color: var(--dark-color);
+}
+
+/* Self evaluation form styling */
+.evaluation-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+}
+
+.evaluation-section h3 {
+    color: var(--warning-color);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--warning-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Rating scale for faculty */
+.rating-scale {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.rating-scale input[type="radio"] {
+    display: none;
+}
+
+.rating-scale label {
+    padding: 0.5rem 1rem;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    border: 2px solid transparent;
+}
+
+.rating-scale label:hover {
+    background-color: rgba(243, 156, 18, 0.1);
+    border-color: var(--warning-color);
+}
+
+.rating-scale input[type="radio"]:checked + label {
+    background-color: var(--warning-color);
+    color: white;
+    border-color: var(--warning-dark);
+}
+
+/* Report options */
+.report-options {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.report-options .action-btn {
+    background-color: var(--warning-color);
+}
+
+.report-options .action-btn:hover {
+    background-color: var(--warning-dark);
+}
+
+/* Report preview area */
+#report-preview {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    min-height: 200px;
+    border: 2px dashed #e2e8f0;
+    text-align: center;
+    color: var(--gray-color);
+}
+
+#report-preview:empty::before {
+    content: "Report preview will appear here after generation";
+    font-style: italic;
+}
+
+/* Save draft button styling */
+#save-draft-btn {
+    background-color: var(--gray-color);
+    color: white;
+}
+
+#save-draft-btn:hover {
+    background-color: var(--dark-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .faculty-stats {
+        flex-direction: column;
+    }
+    
+    .rating-scale {
+        flex-direction: column;
+    }
+    
+    .rating-scale label {
+        text-align: center;
+    }
+}

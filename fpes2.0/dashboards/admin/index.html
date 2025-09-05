@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - FPES</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div class="container dashboard" id="admin-dashboard">
+        <div class="dashboard-header">
+            <h1>Administrator Dashboard</h1>
+            <p>Welcome, <span id="admin-name">Admin Name</span></p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="admin-overview">System Overview</button>
+            <button class="tab-btn" data-tab="user-management">User Management</button>
+            <button class="tab-btn" data-tab="eval-management">Evaluation Management</button>
+            <button class="tab-btn" data-tab="system-settings">System Settings</button>
+        </div>
+        
+        <div class="tab-content active" id="admin-overview-tab">
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Faculty</h3>
+                    <p class="count">58</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Evaluations This Term</h3>
+                    <p class="count">1,245</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completion Rate</h3>
+                    <p class="percentage">87%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <p class="count">892</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="system-usage-chart"></canvas>
+            </div>
+            
+            <div class="recent-activity">
+                <h3>Recent System Activity</h3>
+                <div id="system-activity-log">
+                    <!-- Activity log will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="user-management-tab">
+            <h2>User Management</h2>
+            <div class="user-management-actions">
+                <button id="add-user-btn" class="action-btn" onclick="document.getElementById('add-user-modal').style.display='block'">Add New User</button>
+                <button id="export-users-btn" class="action-btn" onclick="window.adminDashboard.exportUsers()">Export User List</button>
+            </div>
+            
+            <div class="user-filters">
+                <div class="form-group">
+                    <label for="user-search">Search Users:</label>
+                    <input type="text" id="user-search" placeholder="Search by name, username, role..." onkeyup="window.adminDashboard.searchUsers(this.value)">
+                </div>
+                <div class="form-group">
+                    <label for="user-role-filter">Filter by Role:</label>
+                    <select id="user-role-filter" onchange="window.adminDashboard.applyUserFilters()">
+                        <option value="all">All Roles</option>
+                        <option value="student">Students</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="dean">Deans</option>
+                        <option value="admin">Admins</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-status-filter">Filter by Status:</label>
+                    <select id="user-status-filter" onchange="window.adminDashboard.applyUserFilters()">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+            
+            <table id="user-management-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Users will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add User Modal -->
+        <div id="add-user-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="document.getElementById('add-user-modal').style.display='none'">&times;</span>
+                <h2>Add New User</h2>
+                <form id="add-user-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-username">Username *</label>
+                            <input type="text" id="new-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-email">Email *</label>
+                            <input type="email" id="new-email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-first-name">First Name *</label>
+                            <input type="text" id="new-first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-last-name">Last Name *</label>
+                            <input type="text" id="new-last-name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                                <label for="new-role">Role *</label>
+                                <select id="new-role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="dean">Dean</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-department">Department</label>
+                                <input type="text" id="new-department" placeholder="e.g., Computer Science">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-employee-id">Employee ID</label>
+                                <input type="text" id="new-employee-id" placeholder="For faculty/staff">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-student-id">Student ID</label>
+                                <input type="text" id="new-student-id" placeholder="For students">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">Password *</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" onclick="window.adminDashboard.hideAddUserModal()">Cancel</button>
+                            <button type="submit">Create User</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="eval-management-tab">
+            <h2>Evaluation Management</h2>
+            <div class="eval-period-management">
+                <h3>Evaluation Periods</h3>
+                <button id="add-eval-period-btn" class="action-btn">Add New Period</button>
+                
+                <table id="eval-periods-table">
+                    <thead>
+                        <tr>
+                            <th>Period Name</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023 Semester 2</td>
+                            <td>2023-11-01</td>
+                            <td>2023-12-15</td>
+                            <td>Completed</td>
+                            <td>
+                                <button class="small-btn">View</button>
+                                <button class="small-btn">Reports</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2024 Semester 1</td>
+                            <td>2024-04-01</td>
+                            <td>2024-05-15</td>
+                            <td>Active</td>
+                            <td>
+                                <button class="small-btn">Edit</button>
+                                <button class="small-btn">Reports</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="eval-form-management">
+                <h3>Evaluation Forms</h3>
+                <button id="add-eval-form-btn" class="action-btn">Create New Form</button>
+                
+                <div class="eval-forms-list" id="eval-forms-list">
+                    <!-- Evaluation forms will be listed here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="system-settings-tab">
+            <h2>System Settings</h2>
+            <div class="settings-sections">
+                <div class="settings-section">
+                    <h3>Security Settings</h3>
+                    <form id="security-settings-form">
+                        <div class="form-group">
+                            <label for="password-policy">Password Policy:</label>
+                            <select id="password-policy">
+                                <option value="basic">Basic (6 characters minimum)</option>
+                                <option value="medium">Medium (8 characters, 1 number)</option>
+                                <option value="strong">Strong (10 characters, mixed case, special chars)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="session-timeout">Session Timeout (minutes):</label>
+                            <input type="number" id="session-timeout" value="30" min="5" max="240">
+                        </div>
+                        <div class="form-group">
+                            <label for="domain-restriction">Domain Restriction:</label>
+                            <input type="text" id="domain-restriction" placeholder="example.edu" value="mcc.edu">
+                        </div>
+                        <button type="submit" class="action-btn">Save Security Settings</button>
+                    </form>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Backup & Maintenance</h3>
+                    <div class="backup-options">
+                        <button id="backup-now-btn" class="action-btn">Create Backup Now</button>
+                        <button id="restore-backup-btn" class="action-btn">Restore from Backup</button>
+                    </div>
+                    
+                    <div class="backup-schedule">
+                        <h4>Automatic Backup Schedule</h4>
+                        <form id="backup-schedule-form">
+                            <div class="form-group">
+                                <label for="backup-frequency">Frequency:</label>
+                                <select id="backup-frequency">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly" selected>Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="backup-day">Day (if weekly):</label>
+                                <select id="backup-day">
+                                    <option value="sunday">Sunday</option>
+                                    <option value="monday">Monday</option>
+                                    <option value="tuesday">Tuesday</option>
+                                    <option value="wednesday">Wednesday</option>
+                                    <option value="thursday">Thursday</option>
+                                    <option value="friday">Friday</option>
+                                    <option value="saturday">Saturday</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="backup-time">Time:</label>
+                                <input type="time" id="backup-time" value="02:00">
+                            </div>
+                            <button type="submit" class="action-btn">Save Schedule</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="logout-btn">Logout</button>
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
